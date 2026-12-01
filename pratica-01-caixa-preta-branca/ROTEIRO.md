@@ -1,4 +1,4 @@
-# Prática 01: caixa-preta x caixa-branca com IA
+﻿# Prática 01: caixa-preta x caixa-branca com IA
 
 **Disciplina:** Teste e Qualidade de Software, ADS, IFCE Campus Boa Viagem
 **Nome:** Francisco de Assis Vieira Filho
@@ -174,27 +174,29 @@ Preencha a ficha abaixo.
 
 | | Caixa-preta | Caixa-branca | Caixa-cinza |
 |---|---|---|---|
-| Quantos testes a IA gerou | 32 | 20 | 41 |
-| Quantos passaram no código | 16 | 20 | 21 |
-| Quantos falharam no código | 16 | 0 | 20 |
-| Problemas do código encontrados (descreva) | Aos 2 anos cobra ingresso; aos 60 não aplica meia; acumula meia de estudante e idoso; não dá desconto em `ter`; não valida idades inválidas. | Nenhum apontado como falha pelos testes, pois eles reproduzem o comportamento do código. A comparação posterior com a especificação revelou os comportamentos incorretos listados abaixo. | Todos os problemas da caixa-preta, além da promoção indevida de quarta-feira para adolescentes de 13 a 17 anos e da aceitação indevida de `terca`. |
-| Testes que passaram, mas esperam algo contrário à especificação (quais) | Nenhum. | 13 testes: idade igual a 2; quarta: início da promoção; quarta: fim da promoção; quarta: promoção precede desconto de estudante; idade igual a 60; estudante acima de 60; terca: inteira; terca: estudante; terca: estudante acima de 60; ter: sem desconto; idade negativa retorna zero; idade acima de 120; idade fracionária. | Nenhum. |
+| Quantos testes a IA gerou | 77 | 57 | 100 |
+| Quantos passaram no código | 37 | 57 | 44 |
+| Quantos falharam no código | 40 | 0 | 56 |
+| Problemas do código encontrados (descreva) | Cobra ingresso aos 2 anos, não concede meia aos 60 anos, acumula descontos, não aplica desconto na terça-feira e não valida idades inválidas. | Nenhum problema sinalizado como falha, pois os testes reproduzem o comportamento do código. | Encontrou os problemas da caixa-preta, a promoção indevida de quarta-feira e a aceitação incorreta do dia terca. |
+| Testes que passaram, mas esperam algo contrário à especificação (quais) | Nenhum identificado. | 31 testes: cobrança aos 2 anos (9 e 26); idade negativa (11); promoção indevida de quarta-feira (15 a 19 e 22); cobrança integral aos 60 anos (30); descontos acumulados (35, 51 e 56); ausência de desconto no dia ter (5, 45 e 46); aceitação de terca (6, 13, 37 a 44, 50, 52 a 54 e 57). | Nenhum identificado. |
 
 **IA usada:** ChatGPT.
 
-**Cobertura da caixa-preta (Passo 5):** 88,89% das linhas, 88,24% das ramificações e 100% das funções. Linhas não percorridas: 17–18 e 30–31. Nas linhas 17–18 está o retorno de R$ 10,00 da promoção de quarta-feira, que não existe na especificação. Nas linhas 30–31 está a aplicação do desconto de 20% quando o dia é `terca`, um valor inválido pela especificação. O dia correto, `ter`, é aceito, mas não recebe o desconto.
+**Cobertura da caixa-preta (Passo 5):** 88,89% das linhas, 88,24% das ramificações e 100% das funções.
+
+**Linhas não percorridas:** 17-18 e 30-31.
+
+Nas linhas 17-18 existe uma promoção de quarta-feira para adolescentes que não está prevista na especificação. Nas linhas 30-31 existe um desconto aplicado ao dia terca, que deveria ser inválido. O dia correto, ter, não recebe o desconto.
 
 **Pergunta 1:** qual das três rodadas encontrou mais problemas? Por que você acha que isso aconteceu?
 
-A caixa-cinza encontrou mais problemas, porque conseguiu usar o código para identificar os caminhos que precisavam ser testados e a especificação para definir os resultados corretos. Assim, encontrou também a promoção de quarta-feira e a aceitação do dia `terca`, que não foram percebidas na caixa-preta. A caixa-branca teve todos os testes aprovados, mas isso não significa que o sistema esteja correto, porque alguns testes confirmaram comportamentos que contrariam a especificação.
+A caixa-cinza encontrou mais problemas porque teve acesso tanto à especificação quanto ao código. Com isso, conseguiu identificar comportamentos incorretos que a caixa-preta não encontrou. A caixa-branca teve todos os testes aprovados, mas alguns deles confirmaram comportamentos que estavam errados segundo a especificação.
 
 **Pergunta 2:** se você só pudesse usar uma das abordagens para testar um sistema real, qual escolheria, e o que perderia?
 
-Eu escolheria a caixa-cinza, pois ela permite verificar tanto as regras do sistema quanto os caminhos do código. Com isso, consigo identificar falhas que não seriam tão fáceis de perceber usando apenas uma das outras abordagens. Porém, perderia a independência de uma avaliação feita exclusivamente pela especificação e o foco isolado na estrutura interna do código. Também precisaria ter acesso ao código e a uma especificação confiável.
+Eu escolheria a caixa-cinza, porque ela permite analisar o código e verificar se as regras do sistema estão sendo respeitadas. Porém, perderia a independência de testar o sistema conhecendo apenas sua especificação e precisaria ter acesso ao código.
 
-**Registro da execução:** Node.js v22.16.0. Cobertura adicional: caixa-branca e caixa-cinza obtiveram 100% de linhas, ramificações e funções. O código original não foi alterado.
-
-**Observação metodológica:** as três rodadas foram elaboradas na mesma conversa, em etapas. A caixa-preta foi escrita antes de abrir o código, a caixa-branca caracterizou a implementação, e a caixa-cinza confrontou a implementação com a especificação. Não foram abertas três conversas independentes, como pede o roteiro.
+**Registro da execução:** Node.js v24.19.0. Os testes foram gerados em três conversas independentes com o ChatGPT e executados no computador. O código original foi preservado.
 
 ---
 
@@ -207,3 +209,4 @@ Eu escolheria a caixa-cinza, pois ela permite verificar tanto as regras do siste
 5. Envie no Classroom o link do seu repositório.
 
 > Quem preferir pode usar o terminal (`git add`, `git commit` e `git push`).
+
